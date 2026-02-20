@@ -8,7 +8,7 @@ const movieListEl = document.querySelector('.movies');
 
 // This function translates the API to HTML and puts it on the page
 async function getAPI() {
-    const getMovies = await fetch('http://www.omdbapi.com/?apikey=e8773e4&s=Avengers')
+    const getMovies = await fetch('https://www.omdbapi.com/?apikey=e8773e4&s=Avengers')
     const movieData =await getMovies.json();
     movieListEl.innerHTML = movieData.Search.map((movie) =>  movieInfo(movie)).join("")
     // console.log(movieData)
@@ -20,7 +20,7 @@ async function onSearchChange(event) {
     const movieID = event.target.value
     
     const movie = localStorage.getItem('movieTag')
-    const movieItem = await fetch(`http://www.omdbapi.com/?apikey=e8773e4&s=${movieID}`)
+    const movieItem = await fetch(`https://www.omdbapi.com/?apikey=e8773e4&s=${movieID}`)
     const movieItemData = await movieItem.json();
   
     movieListEl.innerHTML = movieItemData.Search.map((movie) => movieInfo(movie)).join("")
